@@ -1,0 +1,125 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    color: #111;
+}
+
+/* Main dashboard canvas */
+#cluster {
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: 24px 40px;
+}
+
+/* Top bar */
+#topbar {
+    grid-column: 1 / 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+}
+
+/* Side panels */
+.side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+}
+
+.metric {
+    text-align: center;
+}
+
+.metric .label {
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.metric .value {
+    font-size: 42px;
+    font-weight: 600;
+}
+
+/* Speedometer */
+#speed-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#speed-value {
+    font-size: 72px;
+    font-weight: 700;
+    margin-top: -20px;
+}
+
+/* Bottom strip */
+#bottombar {
+    grid-column: 1 / 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.status {
+    font-size: 18px;
+}
+
+.warning {
+    color: #c00000;
+    font-weight: 600;
+}
+
+body {
+  background: #f5f7fa;
+  font-family: system-ui;
+  color: #111;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 14px;
+  opacity: 0.6;
+  margin-bottom: 6px;
+}
+
+input[type=range] {
+  height: 6px;
+  appearance: none;
+  background: #d0d5db;
+  border-radius: 4px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #111;
+  cursor: pointer;
+}

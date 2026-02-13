@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Vehicle Simulator Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body class="w-screen h-screen bg-slate-100 select-none overflow-hidden">
+
+  <!-- LEFT INDICATOR -->
+  <div class="absolute left-6 top-1/2 -translate-y-1/2">
+    <button id="left" class="w-16 h-16 rounded-full border-2 border-slate-400 text-2xl
+             hover:bg-slate-200 active:bg-green-300">
+      ◀
+    </button>
+  </div>
+
+  <!-- RIGHT INDICATOR -->
+  <div class="absolute right-6 top-1/2 -translate-y-1/2">
+    <button id="right" class="w-16 h-16 rounded-full border-2 border-slate-400 text-2xl
+             hover:bg-slate-200 active:bg-green-300">
+      ▶
+    </button>
+  </div>
+
+  <!-- MAIN SIMULATOR ZONE -->
+  <div class="h-full flex justify-center items-center gap-24">
+
+    <!-- BRAKE PAD -->
+    <div class="w-40 h-72 rounded-xl border-2 border-slate-400
+             flex items-center justify-center
+             bg-slate-200 active:bg-red-300" onmousedown="brake.value=100; brake.dispatchEvent(new Event('input'))"
+      onmouseup="brake.value=0; brake.dispatchEvent(new Event('input'))"
+      onmouseleave="brake.value=0; brake.dispatchEvent(new Event('input'))">
+      <span class="text-xl font-semibold">BRAKE</span>
+    </div>
+
+    <!-- ACCELERATOR PAD -->
+    <div class="w-40 h-72 rounded-xl border-2 border-slate-400
+             flex items-center justify-center
+             bg-slate-200 active:bg-green-300"
+      onmousedown="throttle.value=100; throttle.dispatchEvent(new Event('input'))"
+      onmouseup="throttle.value=0; throttle.dispatchEvent(new Event('input'))"
+      onmouseleave="throttle.value=0; throttle.dispatchEvent(new Event('input'))">
+      <span class="text-xl font-semibold">ACCEL</span>
+    </div>
+
+    <!-- RIGHT CONTROL COLUMN -->
+    <div class="flex flex-col gap-10">
+
+      <!-- DRIVE MODE -->
+      <div class="flex gap-2">
+        <button class="px-4 py-2 border rounded-md"
+          onclick="driveMode.value='ECO'; driveMode.dispatchEvent(new Event('change'))">
+          ECO
+        </button>
+        <button class="px-4 py-2 border rounded-md bg-slate-300"
+          onclick="driveMode.value='NORMAL'; driveMode.dispatchEvent(new Event('change'))">
+          NORMAL
+        </button>
+        <button class="px-4 py-2 border rounded-md"
+          onclick="driveMode.value='SPORT'; driveMode.dispatchEvent(new Event('change'))">
+          SPORT
+        </button>
+      </div>
+
+      <!-- GEARBOX (CLICKABLE + HIGHLIGHTED) -->
+      <div class="flex flex-col w-20 border rounded-lg overflow-hidden text-center text-lg">
+        <button class="py-2" onclick="
+            gear.value='P';
+            gear.dispatchEvent(new Event('change'));
+            this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('bg-blue-300'));
+            this.classList.add('bg-blue-300');
+          ">
+          P
+        </button>
+        <button class="py-2" onclick="
+            gear.value='R';
+            gear.dispatchEvent(new Event('change'));
+            this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('bg-blue-300'));
+            this.classList.add('bg-red-300');
+          ">
+          R
+        </button>
+        <button class="py-2" onclick="
+            gear.value='N';
+            gear.dispatchEvent(new Event('change'));
+            this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('bg-blue-300','bg-red-300'));
+            this.classList.add('bg-slate-300');
+          ">
+          N
+        </button>
+        <button class="py-2 bg-blue-300" onclick="
+            gear.value='D';
+            gear.dispatchEvent(new Event('change'));
+            this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('bg-red-300','bg-slate-300'));
+            this.classList.add('bg-blue-300');
+          ">
+          D
+        </button>
+      </div>
+
+      <!-- OUTSIDE TEMPERATURE WITH UNIT -->
+      <div class="flex items-center gap-1">
+        <input id="outsideTemp" type="number" value="28" class="w-20 px-2 py-1 border rounded-md text-center">
+        <span class="text-lg">°C</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- HIDDEN CONTROLS (USED BY controller.js) -->
+  <input id="throttle" type="range" min="0" max="100" class="hidden">
+  <input id="brake" type="range" min="0" max="100" class="hidden">
+  <input id="regen" type="range" min="0" max="100" class="hidden">
+  <input id="load" type="range" min="0" max="100" class="hidden">
+
+  <select id="driveMode" class="hidden">
+    <option>ECO</option>
+    <option selected>NORMAL</option>
+    <option>SPORT</option>
+  </select>
+
+  <select id="gear" class="hidden">
+    <option>P</option>
+    <option>R</option>
+    <option>N</option>
+    <option selected>D</option>
+  </select>
+
+  <script src="controller.js"></script>
+</body>
+
+</html>

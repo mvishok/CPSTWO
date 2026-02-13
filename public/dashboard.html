@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hydrogen Instrument Cluster</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+
+    <div id="cluster">
+
+        <div id="topbar">
+            <div id="gear">D</div>
+            <div id="mode">NORMAL</div>
+            <div class="turn">
+                <span id="left">◀</span>
+                <span id="right">▶</span>
+            </div>
+        </div>
+
+        <div class="side">
+            <div class="metric">
+                <div class="label">Hydrogen</div>
+                <div id="hydrogen" class="value">100%</div>
+            </div>
+            <div class="metric">
+                <div class="label">Pressure</div>
+                <div id="pressure" class="value">350 bar</div>
+            </div>
+        </div>
+
+        <div id="speed-area">
+            <svg width="300" height="180" viewBox="0 0 300 180">
+                <!-- Base arc -->
+                <path d="M40 150 A110 110 0 0 1 260 150" stroke="#cfcfcf" stroke-width="10" fill="none" />
+
+                <!-- Active speed arc -->
+                <path id="speedArc" d="M40 150 A110 110 0 0 1 260 150" stroke="#111" stroke-width="10" fill="none"
+                    stroke-dasharray="345" stroke-dashoffset="345" />
+
+                <!-- Center cap -->
+                <circle cx="150" cy="150" r="6" fill="#111" />
+            </svg>
+
+            <div id="speedValue">0</div>
+            <div>km/h</div>
+        </div>
+
+        <div class="side">
+            <div class="metric">
+                <div class="label">Battery</div>
+                <div id="battery" class="value">80%</div>
+            </div>
+            <div class="metric">
+                <div class="label">Temp</div>
+                <div id="temperature" class="value">32°C</div>
+            </div>
+        </div>
+
+        <!-- UPDATED VISIBILITY ZONE -->
+        <div id="bottombar"
+             style="display:flex;justify-content:space-between;align-items:center;
+                    padding:18px 32px;font-size:22px;font-weight:600;">
+
+            <div>
+                <span style="opacity:0.6;font-size:16px;">POWER SOURCE</span><br>
+                <span id="powerSource"
+                      style="font-size:28px;letter-spacing:0.08em;
+                             color:#0077aa;">
+                    HYDROGEN
+                </span>
+            </div>
+
+            <div id="warning" class="warning"></div>
+
+            <div style="text-align:right;">
+                <span style="opacity:0.6;font-size:16px;">EFFICIENCY</span><br>
+                <span id="efficiency"
+                      style="font-size:28px;letter-spacing:0.06em;">
+                    94%
+                </span>
+            </div>
+        </div>
+
+        <pre id="debug" hidden></pre>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

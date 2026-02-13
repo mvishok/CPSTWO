@@ -1,0 +1,13 @@
+{
+  "name": "hydrogen-car-dashboard",
+  "version": "1.0.0",
+  "description": "Real-time Hydrogen Vehicle Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}
